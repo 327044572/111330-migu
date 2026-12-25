@@ -1,0 +1,217 @@
+/* 咪咕插件自己的少量补充样式，通用部件样式都在 kit.css 里 */
+
+.migu-logo {
+  background: linear-gradient(135deg, #ff5f2e 0%, #ff2d55 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.migu-toolbar {
+  margin-top: 12px;
+}
+
+.migu-tip {
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+.migu-label {
+  font-size: 12.5px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.migu-foot {
+  font-size: 12px;
+  text-align: center;
+  padding: 4px 0 12px;
+}
+
+.migu-num {
+  width: 76px;
+  text-align: center;
+}
+
+.migu-token {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.migu-about {
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+/* 解析结果 */
+.migu-source {
+  overflow: hidden;
+}
+
+.migu-source-head {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.migu-cover {
+  width: 112px;
+  height: 70px;
+  flex: none;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.migu-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.migu-source-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.migu-source-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.migu-source-meta {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.migu-source-note {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--warn);
+  background: var(--warn-soft);
+  border-radius: var(--radius-sm);
+  padding: 6px 9px;
+}
+
+.migu-source-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* 选集列表 */
+.migu-episodes {
+  max-height: 340px;
+  overflow: auto;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 4px;
+}
+
+.migu-episode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+}
+
+.migu-episode:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-color);
+}
+
+.migu-episode input {
+  accent-color: var(--brand-primary);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex: none;
+}
+
+.migu-episode-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+
+.migu-episode-dur {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  flex: none;
+}
+
+.migu-tag {
+  flex: none;
+  font-size: 11px;
+  padding: 0 6px;
+  line-height: 17px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+}
+
+.migu-tag.vip {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.migu-tag.done {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.migu-errors .migu-error {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: var(--danger);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.migu-errors .migu-error:last-child {
+  border-bottom: 0;
+}
+
+.migu-error-input {
+  color: var(--text-muted);
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: none;
+}
+
+.migu-empty-hint {
+  padding: 26px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.8;
+}

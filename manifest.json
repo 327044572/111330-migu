@@ -1,0 +1,18 @@
+{
+  "id": "com.111330.migu",
+  "name": "咪咕视频",
+  "version": "1.2.12",
+  "description": "下载咪咕视频：内置官网浏览窗口（地址栏可打开任意网址，登录后下载直接用你的 Cookie）、粘贴视频页 / 剧集页 / 竖屏 / 直播页链接自动列出全部剧集或直播回放与右侧栏的【进球】【花絮】集锦片段，按登录账号权限选清晰度下载（会员账号可下会员清晰度），HLS 分段下载并默认无损封装为 .mp4（设置里也可切换回 .ts），带下载管理、失败重试与历史记录",
+  "author": "111330.com",
+  "homepage": "https://111330.com",
+  "icon": "icon.png",
+  "standalone": true,
+  "main": "main.js",
+  "minAppVersion": "2.13.0",
+  "permissions": [
+    "accounts:read",
+    "cookies:read",
+    "membership:read",
+    "events:subscribe"
+  ]
+}

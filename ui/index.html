@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>咪咕视频</title>
+  <link rel="stylesheet" href="../kit/ui/kit.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="kit-header">
+    <div class="kit-brand">
+      <div class="kit-logo migu-logo">咪</div>
+      <div>
+        <h1 data-kit-text="title">咪咕视频</h1>
+        <p>官网浏览 · 剧集解析 · 清晰度选择 · 下载管理</p>
+      </div>
+    </div>
+    <div class="kit-tabs" id="tabs">
+      <button class="kit-tab active" data-tab="parse">解析下载</button>
+      <button class="kit-tab" data-tab="browser">官网浏览</button>
+      <button class="kit-tab" data-tab="jobs">下载管理 <span class="kit-count kit-hidden" id="jobCount"></span></button>
+      <button class="kit-tab" data-tab="history">历史</button>
+      <button class="kit-tab" data-tab="settings">设置</button>
+    </div>
+    <div class="kit-header-actions">
+      <div class="kit-row" id="account"></div>
+      <span class="kit-muted" data-kit-text="version"></span>
+    </div>
+  </header>
+
+  <main class="kit-main">
+    <!-- 解析下载 -->
+    <section class="kit-view active" data-view="parse">
+      <div class="kit-stack">
+        <div class="kit-card">
+          <div class="kit-card-header">
+            <h2>粘贴链接解析</h2>
+            <span class="kit-sub">支持视频页 / 剧集页 / 直播页链接，也可以直接粘贴内容 id</span>
+          </div>
+          <div class="kit-card-body">
+            <textarea id="input" class="kit-textarea" rows="4"
+              placeholder="例如：https://www.miguvideo.com/p/detail/943516038&#10;可以一次粘贴多个链接，一行一个"></textarea>
+            <div class="kit-row migu-toolbar">
+              <label class="kit-muted" for="quality">清晰度</label>
+              <select id="quality" class="kit-select" data-setting="quality">
+                <option value="2">标清 540P</option>
+                <option value="3">高清 720P</option>
+                <option value="4">蓝光 1080P（会员）</option>
+                <option value="7">原画（会员）</option>
+                <option value="9">4K（会员）</option>
+              </select>
+              <button id="parseBtn" class="kit-btn primary">解析</button>
+              <button id="browseBtn" class="kit-btn ghost">官网浏览</button>
+              <button id="pasteBtn" class="kit-btn ghost">粘贴剪贴板</button>
+              <button id="clearBtn" class="kit-btn ghost">清空</button>
+              <span class="kit-spacer"></span>
+              <button class="kit-btn ghost sm" data-kit="open-dir">打开下载目录</button>
+            </div>
+            <div class="kit-muted migu-tip" id="qualityHint"></div>
+          </div>
+        </div>
+
+        <div id="results" class="kit-stack"></div>
+        <div class="kit-muted migu-foot">
+          取流、剧集、拼文件都由插件自己完成，不用外部解析站；会员清晰度取决于登录账号本身的权限。
+        </div>
+      </div>
+    </section>
+
+    <!-- 官网浏览 -->
+    <section class="kit-view" data-view="browser">
+      <div class="kit-stack">
+        <div class="kit-card">
+          <div class="kit-card-header">
+            <h2>咪咕官网浏览</h2>
+            <span class="kit-sub">打开的窗口带地址栏，可以跳到任意咪咕页面，也可以输入别的网址</span>
+          </div>
+          <div class="kit-card-body kit-stack">
+            <div class="kit-muted migu-tip">
+              窗口里就是咪咕官网，地址栏可以改成任何网址。这里和右上角「登录」共用同一份会话，
+              在官网浏览里登录后会自动同步到右上角（也可随时点右上角统一登录），无需反复切换入口。
+            </div>
+            <div class="kit-row">
+              <button id="openBrowser" class="kit-btn primary">打开官网浏览窗口</button>
+              <button id="openBrowserDetail" class="kit-btn ghost">从当前解析结果打开</button>
+            </div>
+            <div class="kit-muted migu-tip">
+              浏览到具体视频页后，窗口里点「解析这一页」，网址会自动填回「解析下载」并开始解析。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下载管理 -->
+    <section class="kit-view" data-view="jobs">
+      <div class="kit-card">
+        <div class="kit-card-header">
+          <h2>下载管理</h2>
+          <span class="kit-sub">进度、速度、取消、失败重试都在这里；完成后自动记进历史</span>
+        </div>
+        <div class="kit-card-body flush" id="jobs"></div>
+      </div>
+    </section>
+
+    <!-- 历史 -->
+    <section class="kit-view" data-view="history">
+      <div class="kit-card">
+        <div class="kit-card-header">
+          <h2>下载历史</h2>
+          <span class="kit-sub">按标题、链接或路径搜索，可直接打开文件</span>
+        </div>
+        <div class="kit-card-body flush" id="history"></div>
+      </div>
+    </section>
+
+    <!-- 设置 -->
+    <section class="kit-view" data-view="settings">
+      <div class="kit-stack">
+        <div class="kit-card">
+          <div class="kit-card-header"><h2>下载位置与命名</h2></div>
+          <div class="kit-card-body kit-stack">
+            <div>
+              <label class="kit-muted migu-label">下载目录（留空用默认目录）</label>
+              <div class="kit-row">
+                <input class="kit-input kit-grow" data-setting="downloadDir" placeholder="留空 = 客户端默认下载目录">
+                <button class="kit-btn" data-pick-dir="downloadDir">选择文件夹</button>
+              </div>
+              <div class="kit-muted migu-tip">当前：<span data-kit-text="download-dir"></span></div>
+            </div>
+            <div>
+              <label class="kit-muted migu-label" for="nameTemplate">文件名模板</label>
+              <div class="kit-row">
+                <input id="nameTemplate" class="kit-input kit-grow" data-setting="nameTemplate"
+                  placeholder="{episode}">
+                <button id="previewBtn" class="kit-btn ghost">预览</button>
+              </div>
+              <div class="kit-muted migu-tip" id="namePreview">
+                可用：{title} 剧名、{episode} 选集标题、{index} 集数（{index:2} 补零）、{quality} 清晰度、{pid} 内容 id
+              </div>
+            </div>
+            <div>
+              <label class="kit-muted migu-label" for="outputFormat">输出文件格式</label>
+              <div class="kit-row">
+                <select id="outputFormat" class="kit-input" data-setting="outputFormat">
+                  <option value="mp4">MP4（通用，推荐，自动无损封装）</option>
+                  <option value="ts">TS（原始分段流，免外部工具）</option>
+                </select>
+                <span class="kit-muted migu-tip">MP4 仅换外壳不重编码，画质无损、几秒完成</span>
+              </div>
+            </div>
+            <div class="kit-row">
+              <label class="kit-check"><input type="checkbox" data-setting="folderPerSeries">剧集按剧名分文件夹</label>
+              <label class="kit-check"><input type="checkbox" data-setting="skipDownloaded">跳过的已下载集</label>
+              <label class="kit-check"><input type="checkbox" data-setting="h265">优先 H.265（体积小，部分播放器不兼容）</label>
+              <label class="kit-check"><input type="checkbox" data-setting="transcodeH264">片源是 H.265 时自动转成 H.264（推荐，兼容所有播放器）</label>
+              <label class="kit-check" title="没有会员权限时，会员内容只下载服务器允许的试看片段"><input type="checkbox" data-setting="allowTrial">会员内容只下试看片段</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="kit-card">
+          <div class="kit-card-header"><h2>下载速度</h2></div>
+          <div class="kit-card-body kit-row">
+            <label class="kit-muted migu-label" for="concurrency">单个任务并发分段</label>
+            <input id="concurrency" class="kit-input migu-num" type="number" min="1" max="8" data-setting="concurrency">
+            <label class="kit-muted migu-label" for="jobs">同时下载几个任务</label>
+            <input id="jobs" class="kit-input migu-num" type="number" min="1" max="4" data-setting="jobs">
+            <span class="kit-muted migu-tip">网络不好就调小一点</span>
+          </div>
+        </div>
+
+        <div class="kit-card">
+          <div class="kit-card-header">
+            <h2>账号</h2>
+            <span class="kit-sub">统一入口：直接点右上角「登录」即可，设置与官网浏览自动共用同一份登录态</span>
+          </div>
+          <div class="kit-card-body kit-stack">
+            <div class="kit-row">
+              <span class="kit-muted kit-grow" id="settingsAccountStatus">当前状态：请查看右上角账号栏</span>
+              <button id="settingsLoginBtn" class="kit-btn primary sm">打开登录窗口</button>
+            </div>
+            <details id="tokenBox">
+              <summary class="migu-label">高级兜底：手动填 userId / userToken</summary>
+              <div class="kit-stack migu-token">
+                <div class="kit-row">
+                  <input id="tokenUid" class="kit-input" placeholder="userId（一串数字）">
+                  <input id="tokenValue" class="kit-input kit-grow" placeholder="userToken">
+                  <button id="tokenSave" class="kit-btn">保存</button>
+                </div>
+                <div class="kit-muted migu-tip">
+                  在登录后的咪咕网页里按 F12 → Network 随便点一个接口，从请求头的 UserId / UserToken 里复制；
+                  也可以不用手动填，点上面的「登录」让插件自动读。
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="kit-card">
+          <div class="kit-card-header"><h2>关于</h2></div>
+          <div class="kit-card-body kit-muted migu-about">
+            咪咕视频：解析链接和剧集、选择清晰度、下载 HLS 分段并默认无损封装成 .mp4（也可切换回 .ts）。
+            仅用于下载你自己账号有权观看的内容。
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../kit/ui/kit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
